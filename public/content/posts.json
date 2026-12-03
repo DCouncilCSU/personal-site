@@ -1,5 +1,19 @@
 [
   {
+    "id": "post-11",
+    "title": "Resumé content added",
+    "date": "2026-12-03",
+    "tags": [
+      "resumé",
+      "work",
+      "blah",
+      "cv"
+    ],
+    "content": "Gemini helped me create a content toggle on this page this morning, and i added a new JSON file to hold resumé-like content. Check out the link above and read all my juicy credentials. I am interested in new opportunities, so feel free to reach out.",
+    "coverImage": null,
+    "links": []
+  },
+  {
     "id": "post-10",
     "title": "CSS and JS Sugar",
     "date": "2026-11-26",
