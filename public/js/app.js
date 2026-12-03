@@ -19,6 +19,7 @@ const ICONS = {
   github: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>`,
   bluesky: `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566 1.023 0 2.08 0 5.438c0 1.139.315 5.86 1.26 7.64 1.282 2.414 3.737 3.013 5.49 2.502-2.73 1.01-4.72 2.652-3.328 5.753 1.884 4.2 6.772.8 8.578-4.225 1.806 5.025 6.694 8.425 8.578 4.225 1.392-3.1-0.598-4.743-3.328-5.753 1.753.511 4.208-.088 5.49-2.502.945-1.78 1.26-6.501 1.26-7.64 0-3.358-2.566-4.415-5.202-2.633C16.046 4.747 13.087 8.686 12 10.8z"/></svg>`,
   envelope: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+  document: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><line x1="10" y1="9" x2="8" y2="9"/></svg>`,
   external: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>`
 };
 
@@ -95,10 +96,12 @@ function playTapeClick() {
 }
 
 // ============================================================================
-// 3. Application Lifecycle
+// 3. Application Lifecycle & View Routing
 // ============================================================================
 async function init() {
   await Promise.all([loadConfig(), loadPosts()]);
+  window.addEventListener("hashchange", syncViewFromHash);
+  await syncViewFromHash();
 }
 
 // ============================================================================
@@ -110,11 +113,10 @@ async function loadConfig() {
     if (!response.ok) throw new Error("Could not load site-config.json");
     const config = await response.json();
 
-    // Populate document title, header text, and bio section
+    // Populate document title and header text
     document.title = config.siteTitle || "Personal Site";
     document.getElementById("site-title").textContent = config.siteTitle || "Personal Site";
     document.getElementById("site-tagline").textContent = config.tagline || "";
-    document.getElementById("site-bio").textContent = config.bio || "";
 
     // Helper to pick a new random glitch animation variant (0, 1, or 2)
     // ensuring consecutive clicks switch to a different variant
@@ -240,6 +242,18 @@ async function loadConfig() {
             copyResetTimer = null;
           }, 2000);
         });
+      } else if (link.url === "#resume") {
+        // In-place view swap: toggles between the posts feed and the Resumé/CV view
+        linkElement.href = "#resume";
+        linkElement.dataset.view = "resume";
+        linkElement.dataset.defaultLabel = link.name;
+        linkElement.title = "View Resumé";
+        linkElement.addEventListener("click", (event) => {
+          event.preventDefault();
+          playTapeClick();
+          const isResumeActive = window.location.hash === "#resume";
+          window.location.hash = isResumeActive ? "" : "resume";
+        });
       } else {
         // Standard external or internal navigational link
         const isInternalRoute = link.url && (link.url.startsWith("/") || link.url.startsWith("#"));
@@ -348,7 +362,128 @@ async function loadPosts() {
 }
 
 // ============================================================================
-// 6. Formatting & Security Helpers
+// 6. Resumé / CV View & In-Place Feed Swap
+// ============================================================================
+async function syncViewFromHash() {
+  const isResume = window.location.hash === "#resume";
+  const postsContainer = document.getElementById("posts-container");
+  const resumeContainer = document.getElementById("resume-container");
+  const sectionLabel = document.getElementById("section-label");
+  const resumeNavLink = document.querySelector('.nav-link[data-view="resume"]');
+
+  if (resumeNavLink) {
+    resumeNavLink.classList.toggle("is-active", isResume);
+    resumeNavLink.title = isResume ? "Back to posts feed" : "View Resumé";
+    const labelSpan = resumeNavLink.querySelector("span");
+    if (labelSpan) {
+      labelSpan.textContent = isResume
+        ? "Back to Feed"
+        : (resumeNavLink.dataset.defaultLabel || "Resumé");
+    }
+  }
+
+  if (!postsContainer || !resumeContainer) return;
+
+  postsContainer.hidden = isResume;
+  resumeContainer.hidden = !isResume;
+  if (sectionLabel) {
+    sectionLabel.textContent = isResume ? "RESUMÉ" : "LATEST TRANSMISSIONS & LOGS";
+  }
+
+  if (isResume) {
+    await renderResume(resumeContainer);
+  }
+}
+
+async function renderResume(container) {
+  if (container.dataset.rendered === "true") return;
+
+  try {
+    container.innerHTML = `<p class="empty-state">Loading resumé...</p>`;
+    const response = await fetch("/content/resume.json");
+    if (!response.ok) throw new Error("Could not load resume.json");
+    const resume = await response.json();
+    const linksHtml = (resume.links || [])
+      .map(link => `<a href="${escapeHtml(link.url)}" target="_blank" rel="noopener noreferrer" class="resume-link">${escapeHtml(link.label)}</a>`)
+      .join(`<span class="resume-sep">|</span>`);
+
+    const skillsHtml = (resume.skills || [])
+      .map(group => `
+        <div class="resume-skill-row">
+          <div class="resume-skill-cat">${escapeHtml(group.category)}</div>
+          <div class="resume-skill-items">
+            ${(group.items || []).map(item => `<span class="tag-badge">${escapeHtml(item)}</span>`).join("")}
+          </div>
+        </div>
+      `)
+      .join("");
+
+    const experienceHtml = (resume.experience || [])
+      .map(job => `
+        <article class="post-card resume-job-card">
+          <div class="resume-job-header">
+            <div>
+              <h3 class="resume-job-role">${escapeHtml(job.role)}</h3>
+              <div class="resume-job-company">${escapeHtml(job.company)} &middot; ${escapeHtml(job.location)}</div>
+            </div>
+            <time class="post-date resume-job-period">${escapeHtml(job.period)}</time>
+          </div>
+          <ul class="resume-bullets">
+            ${(job.highlights || []).map(bullet => `<li>${escapeHtml(bullet)}</li>`).join("")}
+          </ul>
+        </article>
+      `)
+      .join("");
+
+    const educationHtml = (resume.education || [])
+      .map(edu => `
+        <div class="resume-edu-row">
+          <strong>${escapeHtml(edu.institution)}</strong>
+          <span>${escapeHtml(edu.degree)} &middot; ${escapeHtml(edu.location)}</span>
+        </div>
+      `)
+      .join("");
+
+    container.innerHTML = `
+      <section class="post-card resume-summary-card">
+        <p class="resume-summary">${escapeHtml(resume.summary)}</p>
+      </section>
+
+      <section class="resume-section">
+        <h3 class="resume-section-heading">Technical Skills</h3>
+        <div class="post-card resume-skills-card">${skillsHtml}</div>
+      </section>
+
+      <section class="resume-section">
+        <h3 class="resume-section-heading">Work Experience</h3>
+        <div class="posts-feed">${experienceHtml}</div>
+      </section>
+
+      <section class="resume-section">
+        <h3 class="resume-section-heading">Education</h3>
+        <div class="post-card resume-edu-card">${educationHtml}</div>
+      </section>
+
+      <div class="post-links">
+        <button type="button" class="btn-link" id="resume-bottom-back-btn">&larr; Back to Feed</button>
+      </div>
+    `;
+
+    document.getElementById("resume-bottom-back-btn")?.addEventListener("click", () => {
+      playTapeClick();
+      window.location.hash = "";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    container.dataset.rendered = "true";
+  } catch (err) {
+    console.error("Resumé error:", err);
+    container.innerHTML = `<p class="error-state">Failed to load resumé data.</p>`;
+  }
+}
+
+// ============================================================================
+// 7. Formatting & Security Helpers
 // ============================================================================
 
 /**

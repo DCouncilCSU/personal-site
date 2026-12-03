@@ -1,7 +1,6 @@
 {
   "siteTitle": "David Council - dcouncil",
   "tagline": "Audio experiments, code projects, etcetera.",
-  "bio": "Just a dude in Fort Collins, living life and trying things.",
   "banner": "/assets/banner.svg",
   "avatar": "/assets/avatar.svg",
   "links": [
@@ -19,6 +18,11 @@
       "name": "Email",
       "url": "mailto:dcouncilcsu@gmail.com",
       "icon": "envelope"
+    },
+    {
+      "name": "Resumé",
+      "url": "#resume",
+      "icon": "document"
     }
   ],
   "footer": {

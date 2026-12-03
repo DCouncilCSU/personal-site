@@ -1,0 +1,114 @@
+{
+  "summary": "Senior Full-Stack Software Engineer with 10+ years of experience designing, scaling, and modernizing data-driven web applications and cloud architectures. Proven track record of decomposing legacy monoliths into robust MVC/microservice architectures, building high-throughput ETL data pipelines, and delivering intuitive user experiences with modern front-end frameworks. Skilled across the full SDLC, cloud infrastructure (Azure, GCP), and agile team leadership.",
+  "skills": [
+    {
+      "category": "Languages",
+      "items": [
+        "PHP",
+        "JavaScript/TypeScript",
+        "Python",
+        "SQL (MySQL, PostgreSQL)",
+        "NoSQL"
+      ]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "items": [
+        "Laravel",
+        "Vue.js",
+        "Nuxt.js",
+        "Node.js",
+        "REST APIs",
+        "GraphQL"
+      ]
+    },
+    {
+      "category": "Data & Architecture",
+      "items": [
+        "ETL Pipelines",
+        "Microservices",
+        "Event-Driven Systems",
+        "Query Optimization"
+      ]
+    },
+    {
+      "category": "Cloud & DevOps",
+      "items": [
+        "Azure (Static Web Apps, Azure Functions)",
+        "GCP",
+        "Docker",
+        "CI/CD",
+        "Git/GitHub Actions"
+      ]
+    },
+    {
+      "category": "Practices & Standards",
+      "items": [
+        "Agile/Kanban",
+        "Code Review",
+        "SDLC",
+        "ALERT2",
+        "Healthcare Standards (ICD-9/10, EHR)"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": "City of Fort Collins",
+      "location": "Fort Collins, CO",
+      "role": "Senior Software Analyst",
+      "period": "Nov 2021 – Present",
+      "highlights": [
+        "Modernized 30+ legacy single-file PHP web applications into a modular, maintainable Laravel MVC architecture, significantly reducing maintenance overhead and technical debt.",
+        "Architected and deployed scalable serverless applications using Azure Static Web Apps and Azure Functions to ingest and synchronize data across private and public APIs.",
+        "Built responsive, user-centric front-end interfaces utilizing Vue.js and Nuxt.js, improving page performance and accessibility for both municipal staff and the public.",
+        "Designed and executed database migration strategies from legacy schemas to optimized relational storage engines.",
+        "Championed engineering best practices across the team by establishing Git-based CI/CD workflows, automated deployments, regular code reviews, and Agile/Kanban ceremonies.",
+        "Partnered directly with cross-functional department heads to translate business and regulatory requirements into technical roadmaps and reliable software solutions."
+      ]
+    },
+    {
+      "company": "Madwire",
+      "location": "Fort Collins, CO",
+      "role": "Senior Software Engineer",
+      "period": "Feb 2019 – Nov 2021",
+      "highlights": [
+        "Scaled distributed data collection and reporting microservices supporting a multi-tenant digital marketing platform handling millions of daily interactions.",
+        "Built and maintained social media integrations (Facebook Graph API, Google My Business) and automated ETL pipelines to ingest and aggregate marketing performance analytics.",
+        "Containerized core services using Docker to enable seamless horizontal scaling, microservice isolation, and localized developer environments.",
+        "Enhanced deployment reliability by engineering CI/CD automation encompassing static analysis, automated unit tests, and functional integration suites."
+      ]
+    },
+    {
+      "company": "TriLynx Systems",
+      "location": "Loveland, CO",
+      "role": "Software Engineer",
+      "period": "Apr 2018 – Feb 2019",
+      "highlights": [
+        "Maintained and modernized the proprietary NovaStar flood-warning and telemetry reporting platform used by municipal emergency management teams.",
+        "Integrated real-time ALERT2 radio protocol data feeds transmitting sensor readings from remote precipitation and streamflow monitoring stations.",
+        "Collaborated with regional emergency personnel and municipal partners to ensure 99.9%+ delivery reliability of critical automated flood alerts for the City of Loveland.",
+        "Reverse-engineered legacy subsystems to document architecture and implement unit tests, raising overall codebase quality."
+      ]
+    },
+    {
+      "company": "Kaufman Hall Peak Software",
+      "location": "Fort Collins, CO",
+      "role": "Software Engineer",
+      "period": "Jan 2015 – Apr 2018",
+      "highlights": [
+        "Developed core modules and data integration solutions for an enterprise medical decision-support and healthcare financial analytics platform.",
+        "Engineered high-throughput ETL pipelines to ingest, normalize, and validate complex Electronic Health Record (EHR) data adhering to ICD-9 and ICD-10 medical coding standards.",
+        "Optimized database indexing and query performance across large-scale patient and financial datasets.",
+        "Acted as a client technical liaison, gathering business requirements and converting complex client specifications into technical sprint deliverables."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Colorado State University",
+      "location": "Fort Collins, CO",
+      "degree": "Bachelor of Science in Computer Science"
+    }
+  ]
+}
