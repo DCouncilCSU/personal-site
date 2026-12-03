@@ -42,16 +42,14 @@
       <!-- Populated dynamically from site-config.json -->
     </nav>
 
-    <!-- Bio / Intro snippet -->
-    <section class="bio-section">
-      <p id="site-bio"></p>
-    </section>
-
-    <!-- Main Posts Feed -->
+    <!-- Main Content Area (Feed / Resumé Swap) -->
     <main>
-      <div class="section-label">LATEST TRANSMISSIONS &amp; LOGS</div>
+      <div class="section-label" id="section-label">LATEST TRANSMISSIONS &amp; LOGS</div>
       <div class="posts-feed" id="posts-container">
         <!-- Rendered by app.js from posts.json -->
+      </div>
+      <div class="resume-view" id="resume-container" hidden>
+        <!-- Rendered by app.js from resume.json -->
       </div>
     </main>
 

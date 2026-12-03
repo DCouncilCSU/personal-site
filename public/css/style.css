@@ -27,6 +27,7 @@
     --border-color: #3f3f46;
     --text-main: #f4f4f5;
     --text-muted: #a1a1aa;
+    --text-invert: #18181b;
     --badge-bg: #27272a;
     --badge-text: #e4e4e7;
   }
@@ -378,6 +379,7 @@ select:focus {
   padding: 10px 20px;
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 16px;
   border-bottom: var(--border-width) solid var(--border-color);
   font-family: var(--font-mono);
@@ -393,18 +395,13 @@ select:focus {
   gap: 6px;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.nav-link.is-active {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
-/* Bio & Main Feed */
-.bio-section {
-  padding: 20px;
-  border-bottom: 1px dashed var(--border-color);
-  font-size: 0.95rem;
-  color: var(--text-muted);
-}
-
+/* Main Feed */
 main {
   flex-grow: 1;
   padding: 24px 20px;
@@ -604,5 +601,173 @@ a.post-primary-link:hover img.post-cover {
     flex-direction: row;
     justify-content: space-between;
     text-align: left;
+  }
+}
+
+/* ==========================================================================
+   Resumé / CV View & Print Styles
+   ========================================================================== */
+.resume-view {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.resume-view[hidden],
+.posts-feed[hidden] {
+  display: none;
+}
+
+.resume-identity {
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+
+.resume-name {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.resume-meta {
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.resume-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.resume-link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.resume-link:hover {
+  text-decoration: underline;
+}
+
+.resume-sep {
+  color: var(--text-muted);
+}
+
+.resume-summary {
+  font-size: 0.925rem;
+  line-height: 1.65;
+}
+
+.resume-section-heading {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.resume-skills-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.resume-skill-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.resume-skill-cat {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.resume-skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.resume-job-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.resume-job-role {
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.resume-job-company {
+  font-family: var(--font-mono);
+  font-size: 0.825rem;
+  color: var(--text-muted);
+}
+
+.resume-bullets {
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.925rem;
+  line-height: 1.55;
+}
+
+.resume-edu-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.925rem;
+}
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #18181b;
+    padding: 0;
+  }
+
+  .site-wrapper {
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+  }
+
+  .site-header,
+  .nav-bar,
+  .post-links,
+  .site-footer {
+    display: none;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .post-card {
+    border: 1px solid #d4d4d8;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .tag-badge {
+    border-color: #d4d4d8;
+    background: #f4f4f5;
+    color: #18181b;
   }
 }
