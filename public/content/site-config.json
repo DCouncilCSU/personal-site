@@ -15,6 +15,11 @@
       "icon": "github"
     },
     {
+      "name": "LinkedIn",
+      "url": "https://linkedin.com/in/david-council",
+      "icon": "linkedin"
+    },
+    {
       "name": "Email",
       "url": "mailto:dcouncilcsu@gmail.com",
       "icon": "envelope"
