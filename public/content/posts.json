@@ -1,5 +1,30 @@
 [
   {
+    "id": "post-12",
+    "title": "Reachy Mini Dancer Repository",
+    "date": "2026-12-10",
+    "tags": [
+      "dj",
+      "reachy-mini",
+      "pollen robotics",
+      "python"
+    ],
+    "content": "I spun up a little dance app for the Reachy Mini wifi today. It copies a few ideas from TwinPeaksTownie's Reachy Dance Duo app, and adds a few flairs of my own. I will never be lacking dancers while DJing again.",
+    "coverImage": null,
+    "links": [
+      {
+        "type": "github",
+        "label": "Reachy Dancer Repository",
+        "url": "https://github.com/DCouncilCSU/reachy-dancer"
+      },
+      {
+        "type": "github",
+        "label": "Reachy Dance Duo",
+        "url": "https://huggingface.co/spaces/TwinPeaksTownie/reachy-dance-duo/tree/main"
+      }
+    ]
+  },
+  {
     "id": "post-11",
     "title": "Resumé content added",
     "date": "2026-12-03",
